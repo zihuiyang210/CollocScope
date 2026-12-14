@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CollocScope 语伴 · 搭配强度与语义韵可视化分析器</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge">语料库语言学 · 教学与词典编纂工具</div>
+    <h1>词知其伴 <span>CollocScope</span></h1>
+    <p class="subtitle">搭配强度与语义韵可视化分析器 —— 一个词，看它和谁在一起，就知道它是什么脾气。</p>
+    <p class="quote">“You shall know a word by the company it keeps.” — J. R. Firth, 1957</p>
+  </div>
+</header>
+
+<main>
+  <!-- 语言学问题 -->
+  <section class="card" id="problem">
+    <h2>它解决什么语言学问题？</h2>
+    <div class="grid-3">
+      <div class="item"><span class="num">01</span><h3>真搭配还是巧合？</h3>
+        <p>两个词频繁一起出现，是稳定的搭配（collocation），还是统计上的偶然？这是语料库语言学的核心问题。</p></div>
+      <div class="item"><span class="num">02</span><h3>四种度量为何吵架？</h3>
+        <p>PMI、t-score、对数似然、Dice 给出的搭配排名往往互相矛盾。本工具并排展示差异，让“度量冲突”一目了然。</p></div>
+      <div class="item"><span class="num">03</span><h3>词的“脾气”：语义韵</h3>
+        <p>semantic prosody（Louw 1993）：一个词会吸引特定情感色彩的搭配词。如 cause 常与死亡、疾病为伴，suffer 更甚。</p></div>
+    </div>
+  </section>
+
+  <!-- 交互分析台 -->
+  <section class="card" id="lab">
+    <h2>交互分析台</h2>
+    <div class="controls">
+      <label>选择节点词
+        <select id="wordSelect"></select>
+      </label>
+      <label>排序度量
+        <select id="measureSelect">
+          <option>Log-likelihood</option><option>PMI</option>
+          <option>t-score</option><option>Dice</option>
+        </select>
+      </label>
+      <span class="tip" id="measureNote"></span>
+    </div>
+
+    <div class="profile" id="profile"></div>
+
+    <div class="viz-grid">
+      <div class="viz-box">
+        <h3>搭配强度排行 · <span id="measureLabel"></span></h3>
+        <div id="barChart"></div>
+      </div>
+      <div class="viz-box">
+        <h3>语义韵仪表盘</h3>
+        <div id="prosodyGauge"></div>
+        <p class="gauge-desc" id="prosodyDesc"></p>
+      </div>
+    </div>
+
+    <div class="viz-box full">
+      <h3>度量冲突：同一批搭配词，四种度量给出不同排名</h3>
+      <div id="rankCompare" class="rank-compare"></div>
+      <p class="tip">从左到右阅读每一行：同一个词在不同度量下的名次变化，正体现了各度量的统计取向差异。</p>
+    </div>
+  </section>
+
+  <!-- 使用说明 -->
+  <section class="card" id="usage">
+    <h2>运行说明</h2>
+    <pre><code># 1. 安装依赖
+pip install nltk
+
+# 2. 准备语料（首次运行）
+python -c "import nltk; nltk.download('brown'); nltk.download('movie_reviews')"
+
+# 3. 命令行分析任意英文词
+python src/collocscope.py --word suffer --corpus movie_reviews --top 15
+
+# 4. 导出 JSON 供二次开发
+python src/collocscope.py --word cause --export result.json
+
+# 5. 重新生成本页面的展示数据
+python src/build_showcase.py
+
+# 6. 本地查看本网页
+cd web &amp;&amp; python -m http.server 8000
+# 浏览器打开 http://localhost:8000</code></pre>
+    <p class="tip">本页为静态演示版，数据由 Python 引擎预计算；完整分析请用命令行工具。</p>
+  </section>
+</main>
+
+<footer>CollocScope 语伴 · 《语言数据与人工智能》课程项目 · 杨子慧</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
