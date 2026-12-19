@@ -111,7 +111,7 @@ python -m pytest tests/ -q
 ## 五、在线演示
 
 - **在线演示网站**：https://collocscope.app.workbuddy.host/?sharecode=S4F34N5XKI
-- 项目主页（GitHub）：待推送后补充（见文末提交说明）
+- **GitHub 仓库**：https://github.com/zihuiyang210/CollocScope
 
 ---
 
